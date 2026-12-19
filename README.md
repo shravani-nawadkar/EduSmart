@@ -1,2 +1,2 @@
 # EduSmart
-Ai-Based Smart Learning Platforms
+Ai-Based Smart Learning Platform
