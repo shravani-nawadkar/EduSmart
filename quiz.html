@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🧠 EduSmart Quiz</h1>
+    <h2>Test Your Knowledge!</h2>
+
+    <div id="quiz">
+        <h3 id="question"></h3>
+        <div id="options"></div>
+        <button onclick="nextQuestion()" id="nextBtn">
+            Next Question
+        </button>
+    </div>
+
+    <h2 id="result"></h2>
+    <a href="dashboard.html">Back to Dashboard</a>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "Which language is used for web page structure?",
+        options: ["Python", "HTML", "C++", "Java"],
+        answer: "HTML"
+    },
+    {
+        question: "What does AI stand for?",
+        options: [
+            "Artificial Intelligence",
+            "Automatic Internet",
+            "Advanced Information",
+            "Applied Input"
+        ],
+        answer: "Artificial Intelligence"
+    },
+    {
+        question: "Which language is popular for Data Science?",
+        options: ["HTML", "CSS", "Python", "XML"],
+        answer: "Python"
+    },
+    {
+        question: "Which company developed Java?",
+        options: ["Microsoft", "Sun Microsystems", "Google", "Apple"],
+        answer: "Sun Microsystems"
+    },
+    {
+        question: "What does CSS stand for?",
+        options: [
+            "Computer Style Sheet",
+            "Creative Style System",
+            "Cascading Style Sheets",
+            "Colorful Style Sheet"
+        ],
+        answer: "Cascading Style Sheets"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+
+function loadQuestion() {
+    selectedAnswer = "";
+
+    document.getElementById("question").textContent =
+        questions[currentQuestion].question;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    questions[currentQuestion].options.forEach(option => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.className = "quiz-option";
+
+        button.onclick = () => {
+            selectedAnswer = option;
+
+            document.querySelectorAll(".quiz-option")
+                .forEach(btn => btn.classList.remove("selected"));
+
+            button.classList.add("selected");
+        };
+
+        optionsDiv.appendChild(button);
+    });
+}
+
+function nextQuestion() {
+    if (!selectedAnswer) {
+        alert("Please select an answer!");
+        return;
+    }
+
+    if (selectedAnswer === questions[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        document.getElementById("quiz").style.display = "none";
+
+        document.getElementById("result").innerHTML =
+            "🎉 Quiz Completed!<br>Your Score: " +
+            score + " / " + questions.length;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

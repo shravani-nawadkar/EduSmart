@@ -1,68 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduSmart - Smart Learning Platform</title>
+    <title>EduSmart - Learn Without Limits</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>EduSmart</h1>
-        <p>Learn Smart, Grow Better!</p>
-    </header>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#courses">Study Materials</a>
-        <a href="#quiz">Quiz</a>
-        <a href="#about">About</a>
+    <nav class="welcome-nav">
+        <h2>🎓 EduSmart</h2>
+        <div>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="nav-btn">Register</a>
+        </div>
     </nav>
 
-    <section id="home" class="hero">
-        <h2>Welcome to EduSmart</h2>
-        <p>Your Journey Towards Better Learning Starts Here.</p>
-        <a href="#courses" class="btn">Start Learning</a>
-    </section>
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">LEARN • GROW • ACHIEVE</p>
 
-    <section id="courses">
-        <h2>Study Materials</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>Mathematics</h3>
-                <p>Learn mathematical concepts and formulas.</p>
-            </div>
-            <div class="card">
-                <h3>Programming</h3>
-                <p>Explore coding and programming basics.</p>
-            </div>
-            <div class="card">
-                <h3>Science</h3>
-                <p>Understand science with simple concepts.</p>
+            <h1>Welcome to <span>EduSmart</span></h1>
+
+            <h2>Your Learning Journey Starts Here!</h2>
+
+            <p>
+                Explore study materials, improve your skills,
+                test your knowledge and achieve your academic goals
+                with EduSmart.
+            </p>
+
+            <a href="register.html" class="start-btn">
+                Get Started →
+            </a>
+        </div>
+
+        <div class="hero-card">
+            <div class="book-icon">📚</div>
+            <h2>Learn Smarter</h2>
+            <p>Knowledge is your superpower!</p>
+            <div class="learning-stats">
+                <div>
+                    <h2>24/7</h2>
+                    <p>Learning</p>
+                </div>
+                <div>
+                    <h2>100%</h2>
+                    <p>Growth</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <section id="quiz">
-        <h2>Quick Quiz</h2>
-        <p>Which language is used for web page structure?</p>
-        <button onclick="checkAnswer('Python')">Python</button>
-        <button onclick="checkAnswer('HTML')">HTML</button>
-        <button onclick="checkAnswer('Java')">Java</button>
-        <p id="result"></p>
-    </section>
+    <section class="features">
+        <h2>Explore EduSmart</h2>
+        <p>Everything you need to learn and grow.</p>
 
-    <section id="about">
-        <h2>About EduSmart</h2>
-        <p>EduSmart is a smart learning platform designed to make
-        quality education accessible, interactive and easy for students.</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h2>📖</h2>
+                <h3>Study Materials</h3>
+                <p>Access useful learning resources.</p>
+                <a href="materials.html">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <h2>🧠</h2>
+                <h3>Online Quiz</h3>
+                <p>Test your knowledge and skills.</p>
+                <a href="quiz.html">Take Quiz →</a>
+            </div>
+
+            <div class="feature-card">
+                <h2>🎯</h2>
+                <h3>Student Dashboard</h3>
+                <p>Access your learning space.</p>
+                <a href="login.html">View Dashboard →</a>
+            </div>
+        </div>
     </section>
 
     <footer>
-        <p>© 2026 EduSmart | Quality Education - SDG 4</p>
+        <p>© 2026 EduSmart | Empowering Education Through Technology</p>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>
+
+    

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="welcome-nav">
+        <h2>🎓 EduSmart</h2>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <section class="dashboard-hero">
+        <p>YOUR LEARNING SPACE</p>
+        <h1 id="studentName">Welcome, Student!</h1>
+        <p id="studentEmail"></p>
+        <h3>Ready to learn something new today? 🚀</h3>
+    </section>
+
+    <section class="features">
+        <h2>Your Learning Dashboard</h2>
+        <p>Explore your learning activities.</p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <h2>📚</h2>
+                <h3>Study Materials</h3>
+                <p>Explore notes and learning resources.</p>
+                <a href="materials.html">Explore Materials →</a>
+            </div>
+
+            <div class="feature-card">
+                <h2>🧠</h2>
+                <h3>Online Quiz</h3>
+                <p>Test your knowledge with quizzes.</p>
+                <a href="quiz.html">Start Quiz →</a>
+            </div>
+
+            <div class="feature-card">
+                <h2>🏠</h2>
+                <h3>Home Page</h3>
+                <p>Visit the EduSmart home page.</p>
+                <a href="index.html">Go to Home →</a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 EduSmart | Learn • Grow • Achieve</p>
+    </footer>
+
+    <script>
+        const student = JSON.parse(localStorage.getItem('student'));
+
+        if (!student) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('studentName').textContent =
+                'Welcome, ' + student.name + '!';
+
+            document.getElementById('studentEmail').textContent =
+                student.email;
+        }
+
+        function logout() {
+            localStorage.removeItem('student');
+            window.location.href = 'login.html';
+        }
+    </script>
+
+</body>
+</html>
